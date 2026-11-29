@@ -26,6 +26,8 @@ public final class QuadRemapper {
     // baked vertices are just int arrays, uv happens to live in these two slots
     private static final int U_OFFSET = 4;
     private static final int V_OFFSET = 5;
+    private static final ResourceLocation FLUID_VESSEL_WINDOW =
+        ResourceLocation.tryParse("create_connected:block/fluid_container_window");
     private static final Set<String> OXIDIZABLE_TEXTURES = loadTextureManifest();
     private static final List<ResourceLocation> OXIDIZABLE_LOCATIONS = OXIDIZABLE_TEXTURES.stream()
         .map(ResourceLocation::tryParse)
@@ -135,6 +137,13 @@ public final class QuadRemapper {
         TextureAtlasSprite sourceSprite = Minecraft.getInstance()
             .getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
             .apply(source);
+        // windows werre goofy so i fixed
+        // old 40x32 window sits in the top left of the padded sheet
+        boolean legacyWindow = FLUID_VESSEL_WINDOW.equals(source)
+            && sourceSprite.contents().width() == 40 && sourceSprite.contents().height() == 32
+            && target.contents().width() == 64 && target.contents().height() == 64;
+        float uScale = legacyWindow ? 40.0F / 64.0F : 1.0F;
+        float vScale = legacyWindow ? 32.0F / 64.0F : 1.0F;
         int[] vertices = quad.getVertices().clone();
         int stride = vertices.length / 4;
 
@@ -144,8 +153,8 @@ public final class QuadRemapper {
             float oldV = Float.intBitsToFloat(vertices[base + V_OFFSET]);
             float localU = Math.max(0.0F, Math.min(16.0F, sourceSprite.getUOffset(oldU)));
             float localV = Math.max(0.0F, Math.min(16.0F, sourceSprite.getVOffset(oldV)));
-            vertices[base + U_OFFSET] = Float.floatToRawIntBits(target.getU(localU));
-            vertices[base + V_OFFSET] = Float.floatToRawIntBits(target.getV(localV));
+            vertices[base + U_OFFSET] = Float.floatToRawIntBits(target.getU(localU * uScale));
+            vertices[base + V_OFFSET] = Float.floatToRawIntBits(target.getV(localV * vScale));
         }
 
         return new BakedQuad(
