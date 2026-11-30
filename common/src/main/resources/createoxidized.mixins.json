@@ -4,9 +4,11 @@
   "package": "dev.mrmulle.createoxidized.mixin",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
+    "AxisPipeBlockMixin",
     "BlockMixin",
     "BlockItemMixin",
     "BlockStateBaseMixin",
+    "FluidPipeBlockMixin",
     "LightningBoltMixin",
     "StateDefinitionBuilderMixin"
   ],

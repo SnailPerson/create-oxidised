@@ -192,5 +192,14 @@ public final class OxidationProperties {
         // the class check adds properties but the tag decides which blocks really use them
         return hasProperties(state) && state.is(OXIDIZABLE_BLOCKS);
     }
+
+    public static BlockState copyOxidation(BlockState previous, BlockState replacement) {
+        if (!isOxidizable(previous) || !isOxidizable(replacement)) {
+            return replacement;
+        }
+        return replacement
+            .setValue(STAGE, previous.getValue(STAGE))
+            .setValue(WAXED, previous.getValue(WAXED));
+    }
 }
 
