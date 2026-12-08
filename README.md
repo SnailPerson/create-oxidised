@@ -1,12 +1,9 @@
 # Create: Oxidized
 
-Adds vanilla-style oxidation, waxing, scraping, and lightning cleaning to
-Create's copper machinery.
+Adds the vanilla oxidation behaviour to most create copper stuff.
+Functionality is not affected, this is a purely visual change.
 
-Supports:
+Scraping with an axe, waxing, natural oxidation and lightning de-oxidation 
+mechanics are included.
 
-- Minecraft 1.20.1 + Forge 47 + Create 6.0.x
-- Minecraft 1.21.1 + NeoForge 21.1.230+ + Create 6.0.10+
-
-Build both versions with `./gradlew build`.
-
+Currently supported for 1.21 Neoforge & 1.20 Forge
