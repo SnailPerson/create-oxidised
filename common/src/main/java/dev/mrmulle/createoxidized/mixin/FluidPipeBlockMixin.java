@@ -7,7 +7,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-@Mixin(value = FluidPipeBlock.class, remap = false)
+// tfmg replaces onWrenched at priority 1000, the hook needs a higher priority to attach there
+@Mixin(value = FluidPipeBlock.class, priority = 1100, remap = false)
 abstract class FluidPipeBlockMixin {
     // wrench makes a whole new blockstate for the window, bring the old patina and wax along
     @ModifyExpressionValue(
