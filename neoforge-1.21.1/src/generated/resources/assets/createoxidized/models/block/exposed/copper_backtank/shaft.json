@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/copper_backtank/block_shaft_input",
+  "textures": {
+    "0": "createoxidized:block/exposed/copper_backtank",
+    "particle": "createoxidized:block/exposed/copper_backtank"
+  }
+}

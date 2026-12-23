@@ -18,6 +18,8 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -29,6 +31,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.ChunkRenderTypeSet;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
+import net.neoforged.neoforge.client.event.RegisterSpriteSourceTypesEvent;
 import net.neoforged.neoforge.client.model.data.ModelData;
 
 @EventBusSubscriber(modid = CreateOxidizedCommon.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
@@ -40,6 +43,16 @@ public final class NeoForgeClientEvents {
     public static void registerReloadListeners(RegisterClientReloadListenersEvent event) {
         // has to be before the first resource load, client setup runs alongside it and can be too late
         OxidizedPartialModels.init();
+        BacktankShafts.init();
+        event.registerReloadListener((ResourceManagerReloadListener) WornBacktankTextures::reload);
+    }
+
+    @SubscribeEvent
+    public static void registerSpriteSources(RegisterSpriteSourceTypesEvent event) {
+        event.register(
+            ResourceLocation.fromNamespaceAndPath(CreateOxidizedCommon.MOD_ID, "recolored_copper"),
+            RecoloredCopperSource.TYPE
+        );
     }
 
     @SubscribeEvent
