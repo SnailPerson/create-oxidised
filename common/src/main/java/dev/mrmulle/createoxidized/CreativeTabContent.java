@@ -44,7 +44,7 @@ public final class CreativeTabContent {
         OxidationStage stage,
         boolean waxed
     ) {
-        ItemStack stack = new ItemStack(block);
+        ItemStack stack = LoaderBlocks.creativeStack(block);
         OxidationItemData.write(stack, stage, waxed);
         output.accept(stack);
     }

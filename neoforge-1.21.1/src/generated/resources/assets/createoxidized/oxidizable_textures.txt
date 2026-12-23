@@ -1,6 +1,7 @@
 create:block/bars/copper_bars
 create:block/bars/copper_bars_edge
 create:block/boiler_gauge
+create:block/copper_backtank
 create:block/copper_casing
 create:block/copper_casing_connected
 create:block/copper_door_bottom
@@ -27,6 +28,7 @@ create:block/hose_pulley
 create:block/item_drain_side
 create:block/ladder_copper
 create:block/ladder_copper_hoop
+create:block/link_details
 create:block/pipes
 create:block/pipes_connected
 create:block/portable_fluid_interface

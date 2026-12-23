@@ -2,6 +2,7 @@ package dev.mrmulle.createoxidized;
 
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Stream;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -23,7 +24,7 @@ public final class OxidationProperties {
     );
 
     // also controls the order in our creative tab, addon ids are fine even when absent
-    public static final List<String> ORDERED_BLOCK_IDS = List.of(
+    public static final List<String> ORDERED_BLOCK_IDS = Stream.concat(LoaderBlocks.BLOCK_IDS.stream(), Stream.of(
         "create:copper_casing",
         "create:fluid_pipe",
         "create:encased_fluid_pipe",
@@ -96,7 +97,7 @@ public final class OxidationProperties {
         "dndesires:fluid_hatch",
         "dndesires:hydraulic_press",
         "dndesires:spud_sentry"
-    );
+    )).toList();
     public static final Set<String> BLOCK_IDS = Set.copyOf(ORDERED_BLOCK_IDS);
 
     // moving bits have their own baked models seperate from the actual block
@@ -168,7 +169,8 @@ public final class OxidationProperties {
             return false;
         }
         for (Class<?> type = owner.getClass(); type != null; type = type.getSuperclass()) {
-            if (ELIGIBLE_CLASSES.contains(type.getName())) {
+            if (ELIGIBLE_CLASSES.contains(type.getName())
+                || LoaderBlocks.BLOCK_CLASSES.contains(type.getName())) {
                 return true;
             }
         }

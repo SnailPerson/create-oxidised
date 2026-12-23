@@ -33,3 +33,6 @@ side="BOTH"
 [[mixins]]
 config="createoxidized.mixins.json"
 
+[[mixins]]
+config="createoxidized.neoforge.mixins.json"
+

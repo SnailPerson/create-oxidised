@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.mrmulle.createoxidized.neoforge.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BacktankBlockMixin"
+  ],
+  "client": [
+    "client.BacktankArmorLayerMixin",
+    "client.BacktankRendererMixin",
+    "client.BaseArmorItemMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

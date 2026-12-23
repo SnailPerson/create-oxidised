@@ -26,9 +26,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.ChunkRenderTypeSet;
 import net.neoforged.neoforge.client.event.ModelEvent;
+import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import net.neoforged.neoforge.client.model.data.ModelData;
 
 @EventBusSubscriber(modid = CreateOxidizedCommon.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
@@ -37,8 +37,10 @@ public final class NeoForgeClientEvents {
     }
 
     @SubscribeEvent
-    public static void clientSetup(FMLClientSetupEvent event) {
+    public static void registerReloadListeners(RegisterClientReloadListenersEvent event) {
+        // has to be before the first resource load, client setup runs alongside it and can be too late
         OxidizedPartialModels.init();
+        BacktankShafts.init();
     }
 
     @SubscribeEvent
