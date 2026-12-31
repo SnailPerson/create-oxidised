@@ -6,6 +6,7 @@ import dev.mrmulle.createoxidized.OxidationItemData;
 import dev.mrmulle.createoxidized.OxidationManager.ScrapeResult;
 import dev.mrmulle.createoxidized.WaxedUpCompat;
 import dev.mrmulle.createoxidized.WaxedUpCompat.Treatment;
+import dev.mrmulle.createoxidized.forge.client.ForgeClientEvents;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionHand;
@@ -16,9 +17,11 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.level.BlockEvent;
+import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
@@ -37,6 +40,8 @@ public final class CreateOxidizedForge {
             () -> ForgeConfig.OXIDATION_SPEED_FACTOR.get(),
             () -> ForgeConfig.CLUTTER_REDUCER_3000.get()
         );
+        // create partials during mod construction so Flywheel gathers them before the initial resource reload
+        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> ForgeClientEvents::init);
         MinecraftForge.EVENT_BUS.addListener(this::onRightClickBlock);
         MinecraftForge.EVENT_BUS.addListener(this::onBlockPlaced);
     }
