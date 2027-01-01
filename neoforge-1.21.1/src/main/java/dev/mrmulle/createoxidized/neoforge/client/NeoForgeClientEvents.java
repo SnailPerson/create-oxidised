@@ -24,24 +24,20 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.ChunkRenderTypeSet;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.model.data.ModelData;
 
-@EventBusSubscriber(modid = CreateOxidizedCommon.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+@Mod(value = CreateOxidizedCommon.MOD_ID, dist = Dist.CLIENT)
 public final class NeoForgeClientEvents {
-    private NeoForgeClientEvents() {
-    }
-
-    @SubscribeEvent
-    public static void clientSetup(FMLClientSetupEvent event) {
+    public NeoForgeClientEvents(IEventBus modBus) {
+        // create partials during mod construction so Flywheel gathers them before the initial resource reload
         OxidizedPartialModels.init();
+        modBus.addListener(NeoForgeClientEvents::modifyBakedModels);
     }
 
-    @SubscribeEvent
     public static void modifyBakedModels(ModelEvent.ModifyBakingResult event) {
         // wrap only known copper models, wrapping the whole registry would be very wasteful
         event.getModels().replaceAll((location, model) -> {

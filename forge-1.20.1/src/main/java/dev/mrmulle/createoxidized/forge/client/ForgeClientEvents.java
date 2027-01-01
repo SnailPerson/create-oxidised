@@ -30,15 +30,13 @@ import net.minecraftforge.client.event.ModelEvent;
 import net.minecraftforge.client.model.data.ModelData;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 
 @Mod.EventBusSubscriber(modid = CreateOxidizedCommon.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class ForgeClientEvents {
     private ForgeClientEvents() {
     }
 
-    @SubscribeEvent
-    public static void clientSetup(FMLClientSetupEvent event) {
+    public static void init() {
         OxidizedPartialModels.init();
     }
 

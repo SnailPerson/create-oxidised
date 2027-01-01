@@ -25,7 +25,8 @@ public final class OxidizedPartialModels {
             return original;
         }
         Map<Part, PartialModel> stageModels = MODELS.get(state.getValue(OxidationProperties.STAGE));
-        return stageModels == null ? original : stageModels.getOrDefault(part, original);
+        PartialModel model = stageModels == null ? null : stageModels.get(part);
+        return model != null && model.get() != null ? model : original;
     }
 
     private static Map<OxidationStage, Map<Part, PartialModel>> createModels() {
