@@ -7,5 +7,6 @@
   "createoxidized.config.oxidationSpeedFactor": "Коэффициент скорости окисления",
   "item.createoxidized.variant.waxed.exposed": "Вощёный потемневший %s",
   "item.createoxidized.variant.exposed": "Потемневший %s",
-  "item.createoxidized.variant.oxidized": "Окисленный %s"
+  "item.createoxidized.variant.oxidized": "Окисленный %s",
+  "itemGroup.createoxidized": "Create: Окисление"
 }
