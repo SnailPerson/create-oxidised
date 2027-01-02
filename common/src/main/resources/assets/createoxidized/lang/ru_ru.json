@@ -1,0 +1,12 @@
+{
+  "item.createoxidized.variant.waxed.oxidized": "Вощёный окисленный %s",
+  "createoxidized.config.oxidationEnabled": "Обеспечить окисление",
+  "item.createoxidized.variant.waxed.weathered": "Вощёный состаренный %s",
+  "item.createoxidized.variant.weathered": "Состаренный %s",
+  "item.createoxidized.variant.waxed.unaffected": "Вощёный %s",
+  "createoxidized.config.oxidationSpeedFactor": "Коэффициент скорости окисления",
+  "item.createoxidized.variant.waxed.exposed": "Вощёный потемневший %s",
+  "item.createoxidized.variant.exposed": "Потемневший %s",
+  "item.createoxidized.variant.oxidized": "Окисленный %s",
+  "itemGroup.createoxidized": "Create: Окисление"
+}
